@@ -374,7 +374,7 @@ function loadPresetFromFile(event) {
 function loadPresetFromPath(exampleName) {
   // Add a timestamp to bypass cacheing 
   // This makes development of the examples easier
-  const url = `/examples/${exampleName}.json?t=${new Date().getTime()}`;
+  const url = `examples/${exampleName}.json?t=${new Date().getTime()}`;
 
   fetch(url)
     .then(r => r.json())
