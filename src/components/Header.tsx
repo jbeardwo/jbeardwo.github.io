@@ -29,11 +29,11 @@ function Header({ shouldAnimateFanOut = false, onPortraitClick }: HeaderProps) {
   const ovalContainerProps = shouldAnimateFanOut
     ? {
       initial: { width: 45, x: -3 },
-      animate: animateIcons ? { width: 199, x: "-3px" } : undefined,
+      animate: animateIcons ? { width: 247, x: "-3px" } : undefined,
       transition: { type: "spring", duration: .5, bounce: 0 }
     }
     : {
-      initial: { width: 199, x: -3 },
+      initial: { width: 247, x: -3 },
     };
 
   const getIconProps = (initialXOffset: string) => {
@@ -71,7 +71,7 @@ function Header({ shouldAnimateFanOut = false, onPortraitClick }: HeaderProps) {
         >
           <motion.img src="/images/me-square.jpg"
             className="icon portrait"
-            {...getIconProps("72px")}
+            {...getIconProps("96px")}
           ></motion.img>
           <motion.p
             className="icon-description"
@@ -90,7 +90,7 @@ function Header({ shouldAnimateFanOut = false, onPortraitClick }: HeaderProps) {
           >
             <motion.img src="/github-fill.svg"
               className="icon"
-              {...getIconProps("24px")}
+              {...getIconProps("46px")}
             ></motion.img>
             <motion.p
               className="icon-description"
@@ -110,7 +110,7 @@ function Header({ shouldAnimateFanOut = false, onPortraitClick }: HeaderProps) {
           >
             <motion.img src="/linkedin-box-fill.svg"
               className="icon"
-              {...getIconProps("-24px")}
+              {...getIconProps("-2px")}
             ></motion.img>
             <motion.p
               className="icon-description"
@@ -122,7 +122,7 @@ function Header({ shouldAnimateFanOut = false, onPortraitClick }: HeaderProps) {
         </a>
 
         {/* Resume */}
-        <a href="/Resume June 2025 AI.pdf" target="_blank" rel="noopener noreferrer">
+        <a href="/John-Beardwood-Resume.pdf" target="_blank" rel="noopener noreferrer">
           <motion.div
             className="icon-hover-wrapper"
             whileHover="hover"
@@ -130,13 +130,33 @@ function Header({ shouldAnimateFanOut = false, onPortraitClick }: HeaderProps) {
           >
             <motion.img src="/file-pdf-2-fill.svg"
               className="icon"
-              {...getIconProps("-72px")}
+              {...getIconProps("-50px")}
             ></motion.img>
             <motion.p
               className="icon-description"
               variants={hoverTextVariants}
             >
               Professional Resume
+            </motion.p>
+          </motion.div>
+        </a>
+
+        {/* email */}
+        <a href="mailto:jfwbeardwood@gmail.com">
+          <motion.div
+            className="icon-hover-wrapper"
+            whileHover="hover"
+            initial="rest"
+          >
+            <motion.img src="/mail-fill.svg"
+              className="icon"
+              {...getIconProps("-98px")}
+            ></motion.img>
+            <motion.p
+              className="icon-description"
+              variants={hoverTextVariants}
+            >
+              jfwbeardwood@gmail.com
             </motion.p>
           </motion.div>
         </a>

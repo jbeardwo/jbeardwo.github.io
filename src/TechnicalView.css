@@ -130,6 +130,7 @@
 }
 
 .sidebar-content h1{
+  font-family: 'technical', sans-serif;
   font-weight: 100;
   background-image: url("/images/creative-bg.jpg");
   background-position: center left;
@@ -226,6 +227,7 @@
 }
 
 .technical-summary h1{
+  font-family: 'technical', sans-serif;
   
   font-weight: 100;
   background-image: url("/images/creative-bg.jpg");
@@ -320,6 +322,7 @@
 }
 
 .project-summary h1{
+  font-family: 'technical', sans-serif;
   margin: 5px;
   font-weight: 100;
   background-image: url("/images/creative-bg.jpg");

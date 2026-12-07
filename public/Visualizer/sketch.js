@@ -63,27 +63,19 @@ let currentTrackIndex = 0;
 let font;
 
 function preload() {
-  playlist = [
-    {
-      title: "The\u00A0Secluded \u00A0Wilds",
-      artist: "WraithGlade",
-      file: loadSound("weeb.mp3")
-    },
-    {
-      title: "vice\u00A0magazine\u00A0has\u00A0a\u00A0lot\u00A0to\u00A0Answer\u00A0forzxcz",
-      artist: "shoes\u00A0and\u00A0socks\u00A0off",
-      file: loadSound("song.mp3")
-    }
-  ];
+  // No tracks for now. Add entries like
+  // { title: "...", artist: "...", file: loadSound("track.mp3") }
+  // and the player works again.
+  playlist = [];
 
-  song = playlist[currentTrackIndex].file;
+  song = playlist.length > 0 ? playlist[currentTrackIndex].file : null;
   font = loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceCodePro-Bold.otf');
 }
 
 function setup() {
   createCanvas(windowWidth, windowHeight, WEBGL);
   // don't auto-play the song
-  song.setVolume(volume);
+  if (song) song.setVolume(volume);
   // song.play();
   fft = new p5.FFT();
   amp = new p5.Amplitude();
@@ -96,7 +88,7 @@ function setup() {
   textFont(font);
 
   // set up song ended callback for auto-advance
-  song.onended(nextTrack);
+  if (song) song.onended(nextTrack);
 
   window.addEventListener('message', (event) => {
     // receive mouse position and viewport size from parent
@@ -195,6 +187,7 @@ function windowResized() {
 }
 
 function togglePlayPause() {
+  if (!song) return;
   if (isPlaying) {
     isPlaying = false;
     // remove callback, this prevents skipping on pause
@@ -209,6 +202,9 @@ function togglePlayPause() {
 }
 
 function mousePressed() {
+  // nothing to control without a song
+  if (!song) return;
+
   // Convert mouse coordinates to match WEBGL coordinate system
   let screenX = mouseX - width / 2;
   let screenY = mouseY - height / 2;
@@ -272,7 +268,7 @@ function mouseDragged() {
     let sliderX = centerX - sliderWidth / 2;
 
     volume = constrain((screenX - sliderX) / sliderWidth, 0, 1);
-    song.setVolume(volume);
+    if (song) song.setVolume(volume);
   }
 }
 
@@ -281,6 +277,7 @@ function mouseReleased() {
 }
 
 function nextTrack() {
+  if (!song) return;
   let wasPlaying = isPlaying;
   //clear callback on old sound object, prevents infinite skipping
   song.onended(() => { });
@@ -303,6 +300,7 @@ function nextTrack() {
 }
 
 function previousTrack() {
+  if (!song) return;
   let wasPlaying = isPlaying;
   // clear callback on old sound object, prevents infinite skip
   song.onended(() => { });

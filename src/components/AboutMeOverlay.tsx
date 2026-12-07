@@ -35,10 +35,10 @@ const AboutMeOverlay: React.FC<AboutMeOverlayProps> = ({ isOpen, onClose }) => {
             <div className="about-me-content">
               <h2>About Me</h2>
               <p>
-                Hello! I'm John, a developer who is passionate about creating elegant and effective user experiences. I love the challenge of blending aesthetic design with robust technical solutions.
+                Hi, I'm John! I studied Computer Science and Music at UC Santa Cruz, and I've kept doing both ever since.
               </p>
               <p>
-                When I'm not coding, you can find me exploring new technologies, working on personal creative projects, or enjoying the outdoors. Thanks for visiting my portfolio!
+                On the technology side, I build backend software in Go and Python and run it on my own Linux machine. I'm also a multi-instrumentalist who likes making mixed media art. My favorite projects are the ones where creativity and technicality overlap.
               </p>
             </div>
           </motion.div>

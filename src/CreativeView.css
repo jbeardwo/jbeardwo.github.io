@@ -78,6 +78,7 @@
 }
 
 .creative-wrapper h1{
+  font-family: 'creative', monospace;
   font-size: 120px;
   font-weight: 100;
   margin-bottom: 14px;

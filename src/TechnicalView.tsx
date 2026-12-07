@@ -56,6 +56,15 @@ function TechnicalView({ onBackToHome }: TechnicalViewProps) {
     '/images/SORs/stack.png'
   ]
 
+  const SRSSlideshow = [
+    '/images/srs/yourdecks.png',
+    '/images/srs/study.png'
+  ]
+
+  const thelistSlideshow = [
+    '/images/thelist/output.png'
+  ]
+
   const sendCanvasOffset = () => {
     const iframe = document.getElementById('p5-visualizer') as HTMLIFrameElement | null;
     if (iframe && iframe.contentWindow) {
@@ -197,9 +206,56 @@ function TechnicalView({ onBackToHome }: TechnicalViewProps) {
                   Get Technical<br></br>
                 </h1>
                 <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                  This is a collection of my technical projects, feel free to <a href="mailto:jfwbeardwood@gmail.com">email me</a> with any questions!
                 </p>
 
+              </div>
+              <div className='project-card'>
+
+                <div className='project-summary'>
+                  <h1>
+                    Musician's SeRiouS Practice Tool
+                  </h1>
+                  <p>
+                    A spaced-repetition web app for practicing musicians, written in Go.<br />
+                    This uses a modified SRS algorithm combined with a mastery and progression system.
+                    Schedules cards based on how many reviews have happened in a deck rather than by wall-clock time,
+                    ensuring there is always a card ready.
+                    A separate mastery system moves each card through mastery stages and raises or lowers its tempo based
+                    on user performance. Cards can be bulk generated from templates like "Play the {'{note}{accidental} {mode}'} scale".<br /><br />
+                    Go standard library HTTP API, PostgreSQL with sqlc and Goose migrations, plain HTML/JS front end.
+                    I self-host it as a systemd service on an Ubuntu server and reach it over Tailscale.<br />
+                    Started as my Boot.dev capstone, and I still use it for my own practice.
+                  </p>
+                  <p>See the code on
+                    <a href="https://github.com/jbeardwo/musician-SRS" target="_blank" rel="noopener noreferrer">
+                      GitHub
+                    </a>
+                  </p>
+                </div>
+                <Slideshow images={SRSSlideshow} interval={5000} />
+              </div>
+              <div className='project-card'>
+
+                <div className='project-summary'>
+                  <h1>
+                    spotify_thelist
+                  </h1>
+                  <p>
+                    A Python tool that finds Bay Area shows for followed artists on Spotify.<br />
+                    It pulls my followed artists from the Spotify Web API using Spotipy and OAuth, then scrapes
+                    <a href="http://www.foopee.com/punk/the-list/" target="_blank" rel="noopener noreferrer">The List</a>,
+                    a plaintext list of all upcoming Bay Area Concerts.
+                    I used regex to scrape the relevant info about the shows (time, date, location, etc.)<br /><br />
+                    Written in Python with requests and regular expressions, managed with uv.
+                  </p>
+                  <p>See the code on
+                    <a href="https://github.com/jbeardwo/spotify_thelist" target="_blank" rel="noopener noreferrer">
+                      GitHub
+                    </a>
+                  </p>
+                </div>
+                <Slideshow images={thelistSlideshow} interval={5000} />
               </div>
               <div className='project-card'>
 
@@ -285,7 +341,6 @@ function TechnicalView({ onBackToHome }: TechnicalViewProps) {
                   style={{ objectFit: 'contain' }}
                   onLoad={handleIframeLoad}
                 ></iframe>
-                {/* <img src='/images/mediaPlayerTemp.png'></img> */}
                 <div className="sidebar-content">
                   <h1>Extras</h1>
                   <details>
