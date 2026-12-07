@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, type Variants, type Transition } from 'framer-motion';
 import './Header.css';
 
 interface HeaderProps {
@@ -21,7 +21,7 @@ function Header({ shouldAnimateFanOut = false, onPortraitClick }: HeaderProps) {
   }, [shouldAnimateFanOut]);
 
   //states for icons' hover text
-  const hoverTextVariants = {
+  const hoverTextVariants: Variants = {
     rest: { opacity: 0, y: -5, transition: { duration: 0.2, ease: "easeOut" } },
     hover: { opacity: 1, y: 0, transition: { duration: 0.2, ease: "easeIn" } }
   };
@@ -30,7 +30,7 @@ function Header({ shouldAnimateFanOut = false, onPortraitClick }: HeaderProps) {
     ? {
       initial: { width: 45, x: -3 },
       animate: animateIcons ? { width: 247, x: "-3px" } : undefined,
-      transition: { type: "spring", duration: .5, bounce: 0 }
+      transition: { type: "spring", duration: .5, bounce: 0 } as Transition
     }
     : {
       initial: { width: 247, x: -3 },
@@ -46,7 +46,7 @@ function Header({ shouldAnimateFanOut = false, onPortraitClick }: HeaderProps) {
           stiffness: 200,
           damping: 15,
           bounce: 0
-        }
+        } as Transition
       }
       : {
         initial: { x: "0px" },

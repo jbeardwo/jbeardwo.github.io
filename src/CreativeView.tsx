@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import './CreativeView.css';
 import Header from '../src/components/Header';
@@ -32,6 +32,9 @@ function CreativeView({ onBackToHome }: CreativeViewProps) {
           <p></p>
         </div>
       </motion.div>
+
+      <AboutMeOverlay isOpen={isAboutMeOpen} onClose={() => setIsAboutMeOpen(false)} />
+
       <div className='page-container'>
 
         <motion.div
