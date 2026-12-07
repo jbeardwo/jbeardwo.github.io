@@ -3,9 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <title>SOR Renderer</title>
+    <style>
+      body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; font-family: sans-serif; }
+      .renderer { max-width: 902px; }
+      .instructions { max-width: 320px; line-height: 1.4; }
+      .instructions h1 { margin-top: 0; }
+    </style>
   </head>
 
   <body onload="main();">
+    <div class="renderer">
     <canvas id="webgl" width="900" height="900" style="border:1px solid #000000;">
     Please use a browser that supports "canvas"
     </canvas>
@@ -22,6 +29,24 @@
     <button type="button" id="ambient" onclick="scene.toggleAmbient();">Toggle Ambient</button>
 
     <button type="button" id="specularToggle" onclick="scene.toggleSpecular();">Toggle Specular</button>
+    </div>
+
+    <aside class="instructions">
+      <h1>Instructions:</h1>
+      <p>
+        1. Click "Create New SOR"<br>
+        2. Left click in the canvas to start a line<br>
+        3. Continue to left click to add as many points as you'd like.<br>
+        4. Right click to terminate the line at the pointer's location. It will now be rotated about the y-axis and rendered.<br>
+        Now you can use WASD to move the camera and the arrow keys to turn.<br>
+        You can render multiple objects but they generate on top of each other in the current build.<br>
+        <br>
+        You can click and drag SOR objects to move them around the scene.<br>
+        While clicking you can use '-' and '=' to move the object closer or further from you.<br>
+        If you hold ctrl while dragging an object it will be rotated.<br>
+        While dragging you can also scroll to scale the object.
+      </p>
+    </aside>
 
     <script src="./mylib/directionalLight.js"></script>
     <script src="./mylib/thickLine.js"></script>

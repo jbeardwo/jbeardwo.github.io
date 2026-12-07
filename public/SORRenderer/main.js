@@ -79,7 +79,7 @@ function main() {
         	scene.camera.updateAngles(0,scene.camera.sensitivity)
         }
         //=
-        if(ev.which==187){
+        if(ev.key === "="){
           if(dragging==true){
             var translate = new Matrix4;
             translate.setTranslate(0,0,-25)
@@ -89,7 +89,7 @@ function main() {
           }
         }
         //-
-        if(ev.which==189){
+        if(ev.key === "-"){
            if(dragging==true){
              var translate = new Matrix4;
              translate.setTranslate(0,0,25)
