@@ -79,7 +79,8 @@
 
 .creative-wrapper h1{
   font-family: 'creative', monospace;
-  font-size: 120px;
+  /* Scales down on narrow screens; capped at the original 120px on desktop. */
+  font-size: clamp(32px, 12vw, 120px);
   font-weight: 100;
   margin-bottom: 14px;
   background-image: url("/images/technical-bg3.jpg");
@@ -90,4 +91,25 @@
   color: transparent;
   user-select: none;
   transform: translateY(-50%)
+}
+
+/* Phones: keep the body column within the viewport so long words and the h2 wrap. */
+@media (max-width: 768px) {
+  .creative-wrapper .layout {
+    grid-template-columns: 0fr minmax(0, 8fr);
+    column-gap: 0;
+  }
+
+  .creative-wrapper .body {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0 16px;
+    text-align: center;
+  }
+
+  .creative-wrapper .body h1,
+  .creative-wrapper .body h2 {
+    max-width: 100%;
+  }
 }

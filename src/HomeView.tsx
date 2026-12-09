@@ -224,6 +224,11 @@ function HomeView({ onSelectView, lastView }: HomeViewProps) {
         ardwood
       </motion.div>
 
+      {/* phone-only notice, shown via media query in HomeView.css */}
+      <div className="mobile-notice">
+        This site looks best on a larger screen.
+      </div>
+
     </> //close the fragment
   );
 }

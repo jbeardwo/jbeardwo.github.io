@@ -15,6 +15,17 @@ function TechnicalView({ onBackToHome }: TechnicalViewProps) {
 
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
+  // Matches the phone breakpoint in TechnicalView.css; the side panel is hidden there.
+  const phoneQuery = '(max-width: 768px)';
+  const [isPhone, setIsPhone] = useState(() => window.matchMedia(phoneQuery).matches);
+
+  useEffect(() => {
+    const mql = window.matchMedia(phoneQuery);
+    const onChange = (e: MediaQueryListEvent) => setIsPhone(e.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+
   const handleHomeClick = async () => {
     setIsHomeClicked(true);
     setTimeout(() => {
@@ -333,6 +344,7 @@ function TechnicalView({ onBackToHome }: TechnicalViewProps) {
                 <Slideshow images={SORSlideshow} interval={5000} />
               </div>
             </div>
+            {!isPhone && (
             <div className="side">
 
               <div className="sidebar">
@@ -362,6 +374,7 @@ function TechnicalView({ onBackToHome }: TechnicalViewProps) {
 
               </div>
             </div>
+            )}
 
             <div className='page-bot'>
 

@@ -346,3 +346,61 @@
   margin-right: 5px;
 }
 
+
+/* Phones: drop the right-hand panel (incl. the p5 visualizer) and give the body the full width. */
+@media (max-width: 768px) {
+  .technical-wrapper .layout {
+    grid:
+      "page-top" 60px
+      "body" 1fr
+      "page-bot" 30px
+      / minmax(0, 1fr);
+  }
+
+  .technical-wrapper .side {
+    display: none;
+  }
+
+  /* Top gallery: drop the desktop right-alignment offset and center it. */
+  .technical-wrapper .body > .slideshow-container {
+    width: 100%;
+    right: 0;
+    align-self: center;
+  }
+
+  .technical-summary {
+    width: 100%;
+    right: 0;
+  }
+
+  /* Stack each card: text on top, slideshow centered underneath. */
+  .project-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .project-summary {
+    margin-right: 0;
+  }
+
+  .project-card .slideshow-container {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 300px;
+    margin: 0;
+    right: 0;
+    transform: none;
+    align-self: center;
+  }
+
+  .project-card .slideshow-container img {
+    width: 100%;
+    height: 100%;
+  }
+}
