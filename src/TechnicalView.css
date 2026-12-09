@@ -243,7 +243,8 @@
   text-align: center;
 }
 
-.project-summary a {
+.project-summary a,
+.technical-summary a {
   text-decoration: none;
   color: #000;
   font-weight: 300;
@@ -251,7 +252,8 @@
   position: relative;
 }
 
-.project-summary a:before {
+.project-summary a:before,
+.technical-summary a:before {
   position: absolute;
   margin: 0 auto;
   top: 100%;
@@ -266,7 +268,8 @@
   transition-duration: .3s;
 }
 
-.project-summary a:hover:before {
+.project-summary a:hover:before,
+.technical-summary a:hover:before {
   opacity: 1;
   -webkit-transform: scaleX(1);
 }
