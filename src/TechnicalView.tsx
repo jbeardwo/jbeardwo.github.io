@@ -58,7 +58,8 @@ function TechnicalView({ onBackToHome }: TechnicalViewProps) {
 
   const SRSSlideshow = [
     '/images/srs/yourdecks.png',
-    '/images/srs/study.png'
+    '/images/srs/study.png',
+    '/images/srs/createcard.png'
   ]
 
   const thelistSlideshow = [
